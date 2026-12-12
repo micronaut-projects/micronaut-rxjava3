@@ -45,7 +45,7 @@ class Rx3HttpClientTest {
     @Test
     fun theSseClientReturnsAFlowableOfEvents() {
         val words = sseClient.eventStream(HttpRequest.GET<Any>("/hello/events"), String::class.java)
-            .map { it.data }
+            .map { checkNotNull(it.data) }
             .toList()
             .blockingGet()
         assertEquals(listOf("Hello", "World"), words)
