@@ -20,6 +20,7 @@ include 'test-suite-groovy'
 include 'test-suite-kotlin'
 include 'test-suite-python'
 include 'test-suite-scala'
+include 'test-suite-typescript'
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
@@ -27,4 +28,6 @@ micronautBuild {
     useStandardizedProjectNames = true
     importMicronautCatalog()
     importMicronautCatalog("micronaut-serde")
+    // until Micronaut Core 5.4.0 is released
+    requiresDevelopmentVersion("micronaut-core", "claude/typescript-spike-tsc-api")
 }
