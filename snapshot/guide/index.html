@@ -268,6 +268,19 @@ import jakarta.inject.Inject
 @Inject @Client("/") Rx3StreamingHttpClient streamingClient // <b class="conum">(3)</b></code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="title">Injecting the RxJava 3 clients</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">import io.micronaut.http.client.annotation.Client
+import io.micronaut.rxjava3.http.client.{Rx3HttpClient, Rx3SseClient, Rx3StreamingHttpClient}
+
+class Rx3HttpClientTest(
+  @Client("/") httpClient: Rx3HttpClient, // <b class="conum">(1)</b>
+  @Client("/") sseClient: Rx3SseClient, // <b class="conum">(2)</b>
+  @Client("/") streamingClient: Rx3StreamingHttpClient // <b class="conum">(3)</b>
+):</code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -309,6 +322,12 @@ import jakarta.inject.Inject
 <div class="title">Using the RxJava 3 client</div>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-groovy hljs" data-lang="groovy">String greeting = httpClient.retrieve("/hello").blockingFirst()</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="title">Using the RxJava 3 client</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">val greeting = httpClient.retrieve("/hello").blockingFirst()</code></pre>
 </div>
 </div>
 
