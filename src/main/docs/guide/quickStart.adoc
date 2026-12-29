@@ -16,4 +16,7 @@ snippet::io.micronaut.rxjava3.docs.Rx3HttpClientTest[tags="imports,clients", ind
 
 The methods of these clients return RxJava 3 types (`Flowable`, `Single`, `Maybe`) instead of Reactive Streams `Publisher` instances:
 
+[.lang-typescript]
+NOTE: In TypeScript, `await` a stage such as `firstOrErrorStage()` for a single result, and read a stream with `for await`. Do not call the blocking operators, such as `blockingFirst()`: the code runs on an event loop. The `HttpClient` of Micronaut is used in the same way, so a TypeScript application that only needs an HTTP client can do without this module.
+
 snippet::io.micronaut.rxjava3.docs.Rx3HttpClientTest[tags="retrieve", indent=0, title="Using the RxJava 3 client"]
